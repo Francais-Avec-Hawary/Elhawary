@@ -806,7 +806,7 @@ function rX(q) {
       say(x.dataset.r);
       done.add(sel);
       sel = null;
-      if (done.size == L.length) fb({ why: "" }, !bad.size, L.length - bad.size, L.length, "", [...bad].map((i) => L[i][1]));
+      if (done.size == L.length) fb({ why: "", t: "match" }, !bad.size, L.length - bad.size, L.length, "", [...bad].map((i) => L[i][1]));
     } else {
       bad.add(sel);
       x.classList.add("no");

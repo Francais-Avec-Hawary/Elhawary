@@ -724,7 +724,7 @@ function rX(q) {
       lb.classList.add("ok");
       done.add(sel);
       sel = null;
-      if (done.size == L.length) fb({ why: "" }, !bad.size, L.length - bad.size, L.length, "", [...bad].map((i) => L[i].t));
+      if (done.size == L.length) fb({ why: "", t: "match" }, !bad.size, L.length - bad.size, L.length, "", [...bad].map((i) => L[i].t));
     } else {
       bad.add(sel);
       x.classList.add("no");
