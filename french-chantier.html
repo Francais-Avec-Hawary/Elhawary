@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Français du Chantier</title>
+<meta name="claude:search" content="Illustrated French vocabulary booklet for Arabic-speaking construction and electrical site supervisors. 100 words in nine categories with IPA, Arabic phonetics, English and Egyptian Arabic meanings and a play-audio button. Yellow and black construction look.">
+<style>
+:root{--y:#FFC400;--k:#111;--g:#2b2b2b;--w:#fff;--bg:#f4f4f2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--k)}
+header{background:var(--k);color:var(--w);padding:28px 16px 18px;text-align:center;border-bottom:10px solid var(--y);background-image:repeating-linear-gradient(135deg,#111 0 18px,#1a1a1a 18px 36px)}
+header h1{margin:0;font-size:clamp(26px,5vw,44px);color:var(--y)}
+header p{margin:6px 0 0;color:#ddd}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;background:var(--g);padding:8px}
+nav button{border:0;background:#444;color:#fff;padding:9px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:14px}
+nav button.on{background:var(--y);color:var(--k)}
+main{max-width:1100px;margin:0 auto;padding:16px}
+h2{background:var(--y);display:inline-block;padding:6px 14px;margin:8px 0 4px;border-left:8px solid var(--k)}
+.sub{margin:0 0 14px;color:#555}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.card{background:var(--w);border-radius:10px;overflow:hidden;border:2px solid var(--k);display:flex;flex-direction:column}
+.pic{background:var(--g);font-size:64px;text-align:center;padding:12px;position:relative;line-height:1.1}
+.pic b{position:absolute;top:6px;left:8px;background:var(--y);color:var(--k);font-size:13px;padding:1px 8px;border-radius:10px}
+.body{padding:12px 14px;display:flex;flex-direction:column;gap:5px}
+.fr{font-size:28px;font-weight:800;line-height:1.1}
+.fr small{font-size:18px;color:#8a6a00;font-weight:700}
+.ipa{font-family:"Segoe UI",Arial,sans-serif;color:#444;font-size:16px}
+.row{font-size:14px;color:#333}
+.ar{direction:rtl;text-align:right;font-size:19px;font-weight:700}
+.ph{direction:rtl;text-align:right;font-size:15px;color:#555}
+.tag{font-size:12px;color:#666}
+.note{font-size:12.5px;background:#fff6cc;border-left:4px solid var(--y);padding:4px 8px}
+.play{margin-top:4px;border:0;background:var(--y);color:var(--k);font-weight:800;padding:10px;border-radius:8px;cursor:pointer;font-size:15px}
+.play:active{background:#e0a800}
+#msg{background:#fff6cc;border:1px solid var(--y);padding:8px 12px;margin:0 0 12px;display:none;border-radius:6px}
+footer{text-align:center;padding:18px;color:#666;font-size:13px}
+@media print{nav,.play{display:none}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><h1>🏗️ Le Français du Chantier</h1><p>100 mots essentiels · Construction &amp; Électricité · Vocabulaire illustré</p></header>
+<nav id="nav"></nav>
+<main><div id="msg">⚠️ No French voice was found on this device. Install a French (fr-FR) voice in your system settings to hear the audio.</div><div id="out"></div></main>
+<footer>Appuyez sur ▶ pour écouter · اضغط ▶ للاستماع</footer>
+<script>
+// [article, word, feminine/extra, plural, English, Arabic, IPA, Arabic phonetic, emoji, note]
+var C=[
+{t:"Les Métiers",s:"Job titles · المهن",d:[
+["l'","ingénieur","ingénieure","ingénieurs","Engineer","مهندس","ɛ̃.ʒe.njœʁ","إنجينييور","📐",""],
+["le","chef de chantier","la cheffe de chantier","chefs de chantier","Site supervisor","مشرف موقع","ʃɛf də ʃɑ̃.tje","شيف دو شونتييه","👷","Both supervisors use this title."],
+["l'","électricien","électricienne","électriciens","Electrician","كهربائي","e.lɛk.tʁi.sjɛ̃","إليكتريسييان","⚡",""],
+["l'","ouvrier","ouvrière","ouvriers","Construction worker","عامل","u.vʁi.je","أوفريييه","🧱",""],
+["le","plombier","plombière (rare)","plombiers","Plumber","سبّاك","plɔ̃.bje","بلونبييه","🔧",""],
+["le","menuisier","menuisière","menuisiers","Carpenter","نجار","mə.nɥi.zje","مونويزييه","🪚",""],
+["le","peintre","la peintre","peintres","Painter","نقاش","pɛ̃tʁ","بانتر","🎨","Same form for men and women."],
+["le","soudeur","soudeuse","soudeurs","Welder","لحّام","su.dœʁ","سودور","🔥",""],
+["le","technicien","technicienne","techniciens","Technician","فنّي","tɛk.ni.sjɛ̃","تكنيسييان","🛠️",""],
+["l'","architecte","l'architecte","architectes","Architect","مهندس معماري","aʁ.ʃi.tɛkt","أرشيتيكت","🏛️","Same form for men and women."]]},
+{t:"Les Équipements et les Outils",s:"Equipment & tools · المعدات والأدوات",d:[
+["la","perceuse","","perceuses","Drill","شنيور / مثقاب","pɛʁ.søz","بيرسوز","🔩",""],
+["le","marteau","","marteaux","Hammer","شاكوش / مطرقة","maʁ.to","مارتو","🔨",""],
+["le","tournevis","","tournevis","Screwdriver","مفك","tuʁ.nə.vis","تورنوفيس","🪛","Same form in singular and plural."],
+["l'","échelle","","échelles","Ladder","سلم","e.ʃɛl","إيشيل","🪜",""],
+["le","mètre ruban","","mètres rubans","Measuring tape","شريط قياس (متر)","mɛtʁ ʁy.bɑ̃","ميتر روبون","📏",""],
+["la","pince","","pinces","Pliers","بنسة / زرادية","pɛ̃s","بانس","🗜️",""],
+["le","coupe-câble","","coupe-câbles","Cable cutter","قصّافة كابلات","kup.kabl","كوب كابل","✂️",""],
+["la","scie électrique","","scies électriques","Electric saw","منشار كهربائي","si e.lɛk.tʁik","سي إليكتريك","🪚",""],
+["le","casque de sécurité","","casques de sécurité","Safety helmet","خوذة أمان","kask də se.ky.ʁi.te","كاسك دو سيكوريتيه","⛑️","Mandatory on site."],
+["le","multimètre","","multimètres","Multimeter","أفوميتر (جهاز قياس)","myl.ti.mɛtʁ","ميلتيميتر","📟","Measures voltage, current, resistance."]]},
+{t:"Les Matériaux",s:"Materials · المواد",d:[
+["le","ciment","","ciments","Cement","أسمنت","si.mɑ̃","سيمون","🪣",""],
+["le","sable","","sables","Sand","رمل","sabl","سابل","🏖️",""],
+["le","béton","","bétons","Concrete","خرسانة","be.tɔ̃","بيتون","🚧",""],
+["la","brique","","briques","Brick","طوب","bʁik","بريك","🧱",""],
+["l'","acier","","aciers","Steel","حديد / صلب","a.sje","أسييه","⚙️","Rebar = « les armatures »."],
+["le","bois","","bois","Wood","خشب","bwa","بوا","🪵","Same form in singular and plural."],
+["le","câble électrique","","câbles électriques","Electrical cable","كابل كهرباء","kabl e.lɛk.tʁik","كابل إليكتريك","🔌","Câble = thick, multi-core."],
+["le","fil électrique","","fils électriques","Electrical wire","سلك كهرباء","fil e.lɛk.tʁik","فيل إليكتريك","➰","Fil = single thin conductor."],
+["le","tuyau en PVC","","tuyaux en PVC","PVC pipe","ماسورة PVC","tɥi.jo ɑ̃ pe.ve.se","تويّو أون بيفيسيه","🚰",""],
+["l'","isolant","","isolants","Insulation","عازل","i.zɔ.lɑ̃","إيزولون","🧥","Electrical: insulating material. Building: thermal insulation."]]},
+{t:"Les Lieux du Chantier",s:"Site locations · أماكن الموقع",d:[
+["le","chantier","","chantiers","Construction site","موقع العمل / الموقع","ʃɑ̃.tje","شونتييه","🏗️",""],
+["l'","entrepôt","","entrepôts","Warehouse","مخزن","ɑ̃.tʁə.po","أونتروبو","🏭",""],
+["le","bureau","","bureaux","Office","مكتب","by.ʁo","بيرو","🏢",""],
+["le","local électrique","","locaux électriques","Electrical room","غرفة كهرباء","lɔ.kal e.lɛk.tʁik","لوكال إليكتريك","🔋",""],
+["la","salle de contrôle","","salles de contrôle","Control room","غرفة التحكم","sal də kɔ̃.tʁol","سال دو كونترول","🖥️",""],
+["les","fondations","la fondation (sing.)","fondations","Foundation","الأساسات","fɔ̃.da.sjɔ̃","فوندسيون","⛏️","Usually plural in French."],
+["le","rez-de-chaussée","","rez-de-chaussée","Ground floor","الدور الأرضي","ʁe də ʃo.se","ريه دو شوسيه","🚪","Invariable plural."],
+["le","premier étage","","premiers étages","First floor","الدور الأول","pʁə.mje e.taʒ","بروميه إيتاج","🪜",""],
+["le","toit","","toits","Roof","السطح / السقف","twa","توا","🏠",""],
+["l'","atelier","","ateliers","Workshop","ورشة","a.tə.lje","أتوليه","🛠️",""]]}
+,
+{t:"Les Installations électriques",s:"Electrical installations · التركيبات الكهربائية",d:[
+["la","boîte électrique","","boîtes électriques","Electrical box","علبة كهرباء","bwat e.lɛk.tʁik","بواط إليكتريك","📦","Junction box = « boîte de dérivation »."],
+["le","châssis métallique","","châssis métalliques","Metal chassis (frame)","الشاسيه المعدني","ʃa.si me.ta.lik","شاسي ميتاليك","🗄️","The metal frame that holds the panel."],
+["l'","interrupteur","","interrupteurs","Switch","مفتاح كهربا","ɛ̃.te.ʁyp.tœʁ","إنتيريبتور","🔘",""],
+["la","prise","","prises","Socket","بريزة","pʁiz","بريز","🔌","Full form: « prise de courant »."],
+["le","tableau électrique","","tableaux électriques","Electrical panel","لوحة كهرباء","ta.blo e.lɛk.tʁik","تابلو إليكتريك","🎛️",""],
+["le","disjoncteur","","disjoncteurs","Circuit breaker","قاطع كهرباء","dis.ʒɔ̃k.tœʁ","ديسجونكتور","🔴",""],
+["le","courant","","courants","Current","تيار كهربائي","ku.ʁɑ̃","كورون","⚡",""],
+["la","lumière","","lumières","Light","نور","ly.mjɛʁ","ليميير","💡","Lighting in general = « l'éclairage »."],
+["l'","ampoule","","ampoules","Light bulb","لمبة","ɑ̃.pul","أونبول","💡","Féminin : la."],
+["la","gaine","","gaines","Conduit (cable sheath)","خرطوم / ماسورة كهرباء","gɛn","جين","〰️",""],
+["la","mise à la terre","","mises à la terre","Earthing (grounding)","التأريض","mi.za la tɛʁ","ميزا لا تير","🌍",""],
+["le","fusible","","fusibles","Fuse","فيوز","fy.zibl","فيزيبل","🔋",""],
+["la","tension","","tensions","Voltage","الجهد (فولت)","tɑ̃.sjɔ̃","تونسيون","📈",""],
+["le","générateur","","générateurs","Generator","مولّد","ʒe.ne.ʁa.tœʁ","جينيراتور","🔋",""],
+["la","rallonge","","rallonges","Extension cord","وصلة كهرباء","ʁa.lɔ̃ʒ","رالونج","🪢",""],
+["la","phase","","phases","Phase (live wire)","الفاز","faz","فاز","🔴",""],
+["le","neutre","","neutres","Neutral","النيوترال","nøtʁ","نوتر","⚪",""],
+["le","projecteur","","projecteurs","Floodlight","كشّاف","pʁɔ.ʒɛk.tœʁ","بروجيكتور","🔦",""],
+["le","schéma électrique","","schémas électriques","Wiring diagram","مخطط كهربائي","ʃe.ma e.lɛk.tʁik","شيما إليكتريك","🗺️",""],
+["le","compteur électrique","","compteurs électriques","Electricity meter","عدّاد كهرباء","kɔ̃.tœʁ e.lɛk.tʁik","كونتور إليكتريك","🔢",""]]},
+{t:"L'Eau et la Plomberie",s:"Water & plumbing · المياه والسباكة",d:[
+["l'","eau","","eaux","Water","مياه","o","أو","💧","Féminin : l'eau (la)."],
+["le","robinet","","robinets","Tap","حنفية","ʁɔ.bi.nɛ","روبينيه","🚰",""],
+["le","tuyau","","tuyaux","Pipe / hose","ماسورة / خرطوم","tɥi.jo","تويّو","🔧",""],
+["la","pompe","","pompes","Pump","طلمبة","pɔ̃p","بونب","⛽",""],
+["le","réservoir","","réservoirs","Water tank","خزّان","ʁe.zɛʁ.vwaʁ","ريزيرفوار","🛢️",""],
+["la","vanne","","vannes","Valve","محبس","van","فان","🚿",""],
+["le","raccord","","raccords","Fitting (connector)","وصلة","ʁa.kɔʁ","راكور","🔗",""],
+["la","fuite","","fuites","Leak","تسريب","fɥit","فويت","💦",""],
+["l'","évacuation","","évacuations","Drainage","صرف","e.va.ky.a.sjɔ̃","إيفاكيواسيون","🕳️","Féminin : la."],
+["le","compteur d'eau","","compteurs d'eau","Water meter","عدّاد مياه","kɔ̃.tœʁ do","كونتور دو","⏲️",""]]},
+{t:"Les Structures du Bâtiment",s:"Building structure · هيكل المبنى",d:[
+["le","mur","","murs","Wall","حائط","myʁ","مير","🧱",""],
+["le","plafond","","plafonds","Ceiling","سقف (داخلي)","pla.fɔ̃","بلافون","⬆️","Plafond = inside ceiling; toit = roof."],
+["le","sol","","sols","Floor / ground","أرضية","sɔl","سول","⬛",""],
+["le","poteau","","poteaux","Column / post","عمود","pɔ.to","بوتو","🏛️",""],
+["la","poutre","","poutres","Beam","كمرة","putʁ","بوتر","➖",""],
+["la","dalle","","dalles","Concrete slab","بلاطة خرسانية (سقف)","dal","دال","⬜",""],
+["l'","échafaudage","","échafaudages","Scaffolding","سقالة","e.ʃa.fo.daʒ","إيشافوداج","🏗️",""],
+["l'","escalier","","escaliers","Staircase","سلّم (درج)","ɛs.ka.lje","إسكاليه","🪜",""],
+["la","porte","","portes","Door","باب","pɔʁt","بورت","🚪",""],
+["la","fenêtre","","fenêtres","Window","شبّاك","fə.nɛtʁ","فونيتر","🪟",""]]},
+{t:"Les Outils de Maçonnerie et Peinture",s:"Masonry & painting tools · أدوات المباني والنقاشة",d:[
+["la","pelle","","pelles","Shovel","كوريك","pɛl","بيل","⛏️",""],
+["la","truelle","","truelles","Trowel","مسطرين (مالج)","tʁɥɛl","تروويل","🔺",""],
+["la","taloche","","taloches","Plastering float","طالوش","ta.lɔʃ","تالوش","🟫",""],
+["le","pinceau","","pinceaux","Paintbrush","فرشاة","pɛ̃.so","بانسو","🖌️",""],
+["le","rouleau","","rouleaux","Paint roller","رول دهان","ʁu.lo","رولو","🧴",""],
+["la","spatule","","spatules","Putty knife","سكّينة معجون","spa.tyl","سباتيل","🔪",""],
+["le","niveau","","niveaux","Spirit level","ميزان مياه","ni.vo","نيفو","📐","Niveau also means « floor level »."],
+["la","pioche","","pioches","Pickaxe","فأس / معول","pjɔʃ","بيوش","⛏️",""],
+["le","seau","","seaux","Bucket","جردل","so","سو","🪣",""],
+["l'","enduit","","enduits","Plaster (render)","محارة","ɑ̃.dɥi","أونديي","🏠","Mortar = « le mortier »."]]},
+{t:"Le Transport et la Sécurité",s:"Transport & safety · النقل والسلامة",d:[
+["le","camion","","camions","Truck","عربة نقل / شاحنة","ka.mjɔ̃","كاميون","🚚",""],
+["la","brouette","","brouettes","Wheelbarrow","عربة يد","bʁu.ɛt","بروويت","🛒",""],
+["le","chariot élévateur","","chariots élévateurs","Forklift","رافعة شوكية","ʃa.ʁjo e.le.va.tœʁ","شاريو إيليفاتور","🚜",""],
+["la","grue","","grues","Crane","ونش / رافعة","gʁy","جرو","🏗️",""],
+["la","bétonnière","","bétonnières","Concrete mixer","خلّاطة خرسانة","be.tɔ.njɛʁ","بيتونيير","🌀",""],
+["le","sac","","sacs","Sack / bag","جوال (شيكارة)","sak","ساك","🛍️",""],
+["le","gilet de sécurité","","gilets de sécurité","Safety vest","جاكت عاكس","ʒi.lɛ də se.ky.ʁi.te","جيليه دو سيكوريتيه","🦺",""],
+["les","gants","le gant (sing.)","gants","Gloves","قفّازات","gɑ̃","جون","🧤",""],
+["les","lunettes de protection","","lunettes de protection","Safety glasses","نظّارة واقية","ly.nɛt də pʁɔ.tɛk.sjɔ̃","ليني دو بروتكسيون","🥽","Always plural in French."],
+["les","chaussures de sécurité","","chaussures de sécurité","Safety shoes","حذاء أمان","ʃo.syʁ də se.ky.ʁi.te","شوسير دو سيكوريتيه","🥾",""]]}
+];
+var out=document.getElementById('out'),nav=document.getElementById('nav'),n=0;
+var voices=[];function lv(){voices=speechSynthesis.getVoices()}
+try{lv();speechSynthesis.onvoiceschanged=lv}catch(e){}
+function say(t){
+ try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';u.rate=0.8;
+ var v=voices.filter(function(x){return /^fr/i.test(x.lang)});
+ if(v.length){u.voice=v.filter(function(x){return /fr[-_]FR/i.test(x.lang)})[0]||v[0]}
+ else document.getElementById('msg').style.display='block';
+ speechSynthesis.speak(u)}catch(e){document.getElementById('msg').style.display='block'}}
+C.forEach(function(c,ci){
+ var b=document.createElement('button');b.textContent=(ci+1)+'. '+c.t.replace(/^(Les|Le|L') ?/,'');b.onclick=function(){show(ci)};nav.appendChild(b);
+ var s=document.createElement('section');s.id='s'+ci;
+ var h='<h2>'+(ci+1)+' · '+c.t+'</h2><p class="sub">'+c.s+'</p><div class="grid">';
+ c.d.forEach(function(w){n++;
+  var art=w[0],txt=art+(art==="l'"?'':' ')+w[1];
+  h+='<div class="card"><div class="pic"><b>'+n+'</b>'+w[8]+'</div><div class="body">'
+  +'<div class="fr"><small>'+art+(art==="l'"?'':' ')+'</small>'+w[1]+'</div>'
+  +'<div class="ipa">/'+w[6]+'/</div>'
+  +'<div class="ph">'+w[7]+'</div>'
+  +'<div class="ar">'+w[5]+'</div>'
+  +'<div class="row">🇬🇧 '+w[4]+'</div>'
+  +'<div class="tag">Pluriel : les '+w[3]+(w[2]?' · Féminin : '+w[2]:'')+'</div>'
+  +(w[9]?'<div class="note">'+w[9]+'</div>':'')
+  +'<button class="play" data-t="'+txt.replace(/"/g,'&quot;')+'">▶ Écouter · استمع</button></div></div>'});
+ s.innerHTML=h+'</div>';out.appendChild(s)});
+out.addEventListener('click',function(e){var b=e.target.closest('.play');if(b)say(b.getAttribute('data-t'))});
+function show(i){[].forEach.call(out.children,function(s,j){s.style.display=(i<0||i===j)?'':'none'});
+ [].forEach.call(nav.children,function(b,j){b.className=j===i?'on':''});window.scrollTo(0,0)}
+show(0);
+</script>
+</body>
+</html>
